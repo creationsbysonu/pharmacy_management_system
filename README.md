@@ -1,7 +1,8 @@
 # Pharmacia — Pharmacy Management System
 
-A light pharmacy management app for the web, Windows and macOS. It runs as a
-Next.js web app and ships as a small desktop window around the hosted web app.
+A light pharmacy management app for the web, Windows and macOS. The web app
+runs on Next.js + Supabase. The desktop app is a separate offline app with its
+own local database and license key.
 
 - **Framework**: Next.js 16 (App Router), React 19, TypeScript
 - **UI**: Tailwind CSS v4 + shadcn/ui (Radix), deep-ink dark theme
@@ -10,7 +11,7 @@ Next.js web app and ships as a small desktop window around the hosted web app.
 - **Exports**: SheetJS (`xlsx`) and jsPDF + autotable, generated server-side
 - **Data & auth**: Supabase — Postgres, Supabase Auth, row level security
 - **Hosting**: Vercel (web app) + Supabase (managed Postgres/Auth)
-- **Desktop**: Electron shell in `desktop/` for Windows (.exe) and macOS (.dmg)
+- **Desktop**: offline Electron app in `desktop/` with local SQLite, for Windows (.exe) and macOS (.dmg)
 
 ## Project layout
 
@@ -25,19 +26,39 @@ desktop/              # Windows / macOS app shell (Electron)
 
 ## Desktop app (Windows and macOS)
 
-The desktop app is a small Electron window that opens the hosted web app. It
-needs no local database and no PHP.
+The desktop app is a standalone offline pharmacy app. It does not open the
+website and does not need internet. All data is stored in a local SQLite
+database (`pharmacia.db`) in the user data folder of the installed app.
 
-1. The hosted URL is already set in `desktop/config.json` (`"url": "https://pharmacy-management-system-seven-sable.vercel.app"`). Change it if you use a custom domain.
-2. Run `cd desktop && npm install`.
-3. Build an installer:
-   - macOS: `npm run dist:mac` (creates `.dmg` and `.zip` in `desktop/dist/`)
-   - Windows: `npm run dist:win` (creates `.exe` installer and portable app)
+Features: dashboard, point of sale, inventory, purchases, customers, suppliers
+and reports. The app starts with a 7-day free trial. After that, the user needs
+a license key to continue. License checks run on the device, offline.
 
-Windows installers build best on Windows. To build both from GitHub, use the
-**Build desktop apps** workflow (manual run or a `v*` tag). It uploads the
-artifacts for both systems. For local development, start the web app
-(`npm run dev`) and run `cd desktop && npm start`.
+- **License keys**: keys are signed with an Ed25519 private key. The matching
+  public key is in `desktop/license-public.pem`. Keep
+  `desktop/license-private-key.pem` private (it is in `.gitignore`; back it up
+  safely). If you lose it, you cannot issue keys that the app accepts.
+- **Issue a key** after a customer pays:
+  ```bash
+  cd desktop
+  node tools/issue-license.mjs --name "Sunrise Pharmacy" --days 365
+  node tools/issue-license.mjs --name "Sunrise Pharmacy" --expires 2027-12-31
+  node tools/issue-license.mjs --name "Sunrise Pharmacy" --lifetime
+  ```
+  Send the printed key to the customer. They paste it on the activation
+  screen or in **Settings & License**.
+- **Build installers**:
+  ```bash
+  cd desktop
+  npm install
+  npm run dist:mac   # universal .dmg (Apple Silicon + Intel)
+  npm run dist:win   # .exe installer + portable .exe
+  ```
+- GitHub Actions builds both when you push a `v*` tag. The release assets are
+  `Pharmacia-mac.dmg` and `Pharmacia-windows-setup.exe`. The homepage download
+  buttons point to the latest release.
+- The macOS app is not signed with an Apple Developer certificate. macOS will
+  show a security warning on first open until the app is signed and notarized.
 
 ## 1. Create the database
 

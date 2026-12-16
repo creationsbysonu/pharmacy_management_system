@@ -285,10 +285,11 @@ export default function LandingPage() {
 
             <Reveal delay={140}>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                Billing, stock, purchases, suppliers, staff, customers and the
-                numbers that decide next month — in one hosted workspace that
-                each pharmacy owns privately. No spreadsheets, no shared password
-                taped to the monitor.
+                Billing, stock, purchases, suppliers, customers and the numbers
+                that decide next month — in the browser or in the offline desktop
+                app for Windows and macOS. The desktop app keeps every record on
+                your own computer, works without internet, and unlocks with a
+                license key.
               </p>
             </Reveal>
 
@@ -309,6 +310,9 @@ export default function LandingPage() {
                     </a>
                   </Button>
                 </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Offline desktop app · local database · {TRIAL_DAYS}-day free trial, then a license key.
+                </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <Button asChild size="sm" variant="outline" className="group">
                     <Link href="/signup">

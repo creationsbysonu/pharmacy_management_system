@@ -1,8 +1,8 @@
 {
   "name": "pharmacia-desktop",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Pharmacia desktop app for Windows and macOS",
+  "description": "Pharmacia offline pharmacy management app for Windows and macOS",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -18,7 +18,11 @@
     "productName": "Pharmacia",
     "files": [
       "main.js",
-      "config.json"
+      "preload.js",
+      "db.js",
+      "license.js",
+      "license-public.pem",
+      "app/**"
     ],
     "directories": {
       "output": "dist"

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Pharmacia — Offline Pharmacy Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="gate" class="gate hidden">
+      <div class="gate-card">
+        <div class="brand-mark">Rx</div>
+        <h1>Activate Pharmacia</h1>
+        <p id="gate-message" class="muted">
+          Your free trial has ended. Enter your license key to keep using the app.
+        </p>
+        <form id="gate-form" class="stack">
+          <label for="gate-key">License key</label>
+          <textarea id="gate-key" rows="3" placeholder="Paste your license key here" required></textarea>
+          <p id="gate-error" class="error hidden"></p>
+          <button type="submit" class="btn primary">Activate license</button>
+        </form>
+        <p class="muted small">
+          Works fully offline. Your data stays in a local database on this computer.
+        </p>
+      </div>
+    </div>
+
+    <div id="app" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark small">Rx</span>
+          <div>
+            <strong>Pharmacia</strong>
+            <span class="muted small">Offline Edition</span>
+          </div>
+        </div>
+        <nav id="nav" class="nav">
+          <button data-tab="dashboard" class="nav-item active">Dashboard</button>
+          <button data-tab="pos" class="nav-item">Point of Sale</button>
+          <button data-tab="inventory" class="nav-item">Inventory</button>
+          <button data-tab="purchases" class="nav-item">Purchases</button>
+          <button data-tab="customers" class="nav-item">Customers</button>
+          <button data-tab="suppliers" class="nav-item">Suppliers</button>
+          <button data-tab="reports" class="nav-item">Reports</button>
+          <button data-tab="settings" class="nav-item">Settings &amp; License</button>
+        </nav>
+        <div class="sidebar-foot">
+          <span id="status-pill" class="pill">Local</span>
+          <p class="muted small">Data saved on this computer. No internet needed.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title">Dashboard</h1>
+            <p id="pharmacy-line" class="muted small"></p>
+          </div>
+          <span id="today" class="muted small"></span>
+        </header>
+        <section id="view" class="view"></section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
