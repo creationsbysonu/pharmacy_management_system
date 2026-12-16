@@ -1,10 +1,18 @@
 name: Build desktop apps
 
 on:
-  workflow_dispatch:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -30,4 +38,27 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pharmacia-${{ matrix.os }}
-          path: desktop/dist/*
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.exe
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Pharmacia Desktop ${{ github.event.inputs.tag || github.ref_name }}
+          body: |
+            Pharmacia desktop app for Windows and macOS.
+
+            - Windows: run `Pharmacia-windows-setup.exe` to install.
+            - macOS: open `Pharmacia-mac.dmg` and drag Pharmacia to Applications.
+          files: |
+            artifacts/*.dmg
+            artifacts/*.exe

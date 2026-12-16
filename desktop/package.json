@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist:mac": "electron-builder --mac",
+    "dist:mac": "electron-builder --mac --universal",
     "dist:win": "electron-builder --win"
   },
   "devDependencies": {
@@ -25,10 +25,10 @@
     },
     "mac": {
       "target": [
-        "dmg",
-        "zip"
+        "dmg"
       ],
-      "category": "public.app-category.medical"
+      "category": "public.app-category.medical",
+      "artifactName": "Pharmacia-mac.${ext}"
     },
     "win": {
       "target": [
@@ -38,7 +38,11 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Pharmacia-windows-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Pharmacia-windows-portable.${ext}"
     }
   }
 }

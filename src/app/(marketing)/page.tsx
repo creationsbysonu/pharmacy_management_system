@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  Apple,
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
@@ -10,12 +11,14 @@ import {
   ClipboardList,
   Clock,
   CreditCard,
+  Download,
   FileSpreadsheet,
   Fingerprint,
   IndianRupee,
   KeyRound,
   Layers,
   MailCheck,
+  MonitorDown,
   PackageCheck,
   Receipt,
   ScanLine,
@@ -34,6 +37,11 @@ import { Reveal } from "@/components/marketing-motion";
 import { Plans } from "@/components/plans";
 import { SlotNumber, SlotText } from "@/components/slot-text";
 import { TRIAL_DAYS } from "@/lib/constants";
+
+const DOWNLOAD_WINDOWS =
+  "https://github.com/creationsbysonu/pharmacy_management_system/releases/latest/download/Pharmacia-windows-setup.exe";
+const DOWNLOAD_MAC =
+  "https://github.com/creationsbysonu/pharmacy_management_system/releases/latest/download/Pharmacia-mac.dmg";
 
 const STATS = [
   { value: 3, suffix: " min", label: "From signup to first invoice" },
@@ -285,16 +293,33 @@ export default function LandingPage() {
             </Reveal>
 
             <Reveal delay={220}>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg" className="group h-12 px-6 text-sm">
-                  <Link href="/signup">
-                    Start free trial
-                    <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="h-12 px-6 text-sm">
-                  <Link href="/#pricing">See plans</Link>
-                </Button>
+              <div className="mt-9">
+                <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <Download className="size-3.5 text-primary" /> Download the desktop app
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button asChild size="lg" className="h-12 px-6 text-sm">
+                    <a href={DOWNLOAD_WINDOWS}>
+                      <MonitorDown /> Download for Windows
+                    </a>
+                  </Button>
+                  <Button asChild size="lg" className="h-12 px-6 text-sm">
+                    <a href={DOWNLOAD_MAC}>
+                      <Apple /> Download for Mac
+                    </a>
+                  </Button>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <Button asChild size="sm" variant="outline" className="group">
+                    <Link href="/signup">
+                      Start free trial
+                      <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="sm" variant="ghost">
+                    <Link href="/#pricing">See plans</Link>
+                  </Button>
+                </div>
               </div>
             </Reveal>
 
@@ -862,16 +887,26 @@ export default function LandingPage() {
             <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary/12 via-card/70 to-chart-2/10 p-8 text-center">
               <h3 className="font-heading text-2xl font-semibold">Try it with your own stock</h3>
               <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-                Create a workspace, add a handful of medicines and ring up a sale.
-                It takes about three minutes.
+                Download the app for Windows or Mac, or create a workspace in your
+                browser. It takes about three minutes.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button asChild size="lg">
+                  <a href={DOWNLOAD_WINDOWS}>
+                    <MonitorDown /> Download for Windows
+                  </a>
+                </Button>
+                <Button asChild size="lg">
+                  <a href={DOWNLOAD_MAC}>
+                    <Apple /> Download for Mac
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
                   <Link href="/signup">
                     Start free trial <ArrowRight />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
+                <Button asChild size="lg" variant="ghost">
                   <Link href="/staff/login">Employee sign in</Link>
                 </Button>
               </div>
