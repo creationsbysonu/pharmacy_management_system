@@ -28,7 +28,7 @@ desktop/              # Windows / macOS app shell (Electron)
 The desktop app is a small Electron window that opens the hosted web app. It
 needs no local database and no PHP.
 
-1. Set the hosted URL in `desktop/config.json` (`"url": "https://your-app.vercel.app"`).
+1. The hosted URL is already set in `desktop/config.json` (`"url": "https://pharmacy-management-system-seven-sable.vercel.app"`). Change it if you use a custom domain.
 2. Run `cd desktop && npm install`.
 3. Build an installer:
    - macOS: `npm run dist:mac` (creates `.dmg` and `.zip` in `desktop/dist/`)
