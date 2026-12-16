@@ -7,12 +7,14 @@ import { useInView } from "@/lib/use-in-view";
 /** Enhanced pharmacy animation with improved Lottie configuration and view tracking. */
 export function PharmacyLottie({ className }: { className?: string }) {
   const { ref, visible } = useInView({ threshold: 0.15 });
-  const [reduceMotion, setReduceMotion] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduceMotion(query.matches);
-
     const onChange = (event: MediaQueryListEvent) =>
       setReduceMotion(event.matches);
     query.addEventListener("change", onChange);
@@ -85,8 +87,6 @@ export function Reveal({
   motion?: "up" | "left" | "right" | "scale";
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-  const [armed, setArmed] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
@@ -96,18 +96,19 @@ export function Reveal({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      setShown(true);
       return;
     }
 
     // Hide only after the observer is in place: no-JS visitors keep the content.
-    setArmed(true);
+    node.dataset.armed = "true";
+    node.style.setProperty("--reveal-ready", "0");
     document.documentElement.classList.add("motion-ready");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShown(true);
+          node.dataset.visible = "true";
+          node.style.setProperty("--reveal-ready", "1");
           observer.disconnect();
         }
       },
@@ -122,15 +123,10 @@ export function Reveal({
     <div
       ref={ref}
       data-motion={motion}
-      data-armed={armed ? "true" : "false"}
-      data-visible={shown ? "true" : "false"}
+      data-armed="false"
+      data-visible="false"
       className={`reveal ${className ?? ""}`}
-      style={
-        {
-          "--reveal-delay": `${delay}ms`,
-          "--reveal-ready": shown ? 1 : 0,
-        } as React.CSSProperties
-      }
+      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </div>

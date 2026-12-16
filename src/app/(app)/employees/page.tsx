@@ -20,22 +20,6 @@ import { dateLabel, money } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { Employee } from "@/lib/types";
 
-interface EmployeeRow extends Employee {
-  meds: { med_name: string } | null;
-}
-
-function expiryBadge(expDate: string | null) {
-  if (!expDate) return <span className="text-muted-foreground">—</span>;
-
-  const days = Math.ceil(
-    (new Date(expDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-  );
-
-  if (days < 0) return <Badge variant="destructive">Expired</Badge>;
-  if (days <= 30) return <Badge variant="outline">{days}d left</Badge>;
-  return <span className="text-muted-foreground">{dateLabel(expDate)}</span>;
-}
-
 export default async function EmployeesPage({
   searchParams,
 }: {

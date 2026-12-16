@@ -20,7 +20,6 @@ import {
   Receipt,
   ScanLine,
   ShieldCheck,
-  ShoppingCart,
   Star,
   Store,
   Timer,
@@ -31,7 +30,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AreaChart, BarChart, DonutChart, MeterRow } from "@/components/charts";
-import { CountUp } from "@/components/count-up";
 import { Reveal } from "@/components/marketing-motion";
 import { Plans } from "@/components/plans";
 import { SlotNumber, SlotText } from "@/components/slot-text";

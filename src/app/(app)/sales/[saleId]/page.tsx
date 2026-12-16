@@ -24,7 +24,6 @@ import { requireProfile } from "@/lib/auth";
 import { dateTimeLabel, money } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { Sale } from "@/lib/types";
-import { Reveal } from "@/components/marketing-motion";
 
 interface SaleDetail extends Sale {
   customer: {

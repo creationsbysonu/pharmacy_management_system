@@ -33,14 +33,13 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
+  const [shown, setShown] = useState<number | null>(null);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShown(value);
       return;
     }
 
@@ -74,7 +73,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className}>
-      {formatters[kind].format(shown)}
+      {formatters[kind].format(shown ?? value)}
     </span>
   );
 }

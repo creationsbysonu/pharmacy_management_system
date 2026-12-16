@@ -339,7 +339,10 @@ export function DonutChart({
   const stroke = 22;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
-  let offset = 0;
+  const dashes = items.map((item) => (item.value / total) * circumference);
+  const offsets = dashes.map((_, index) =>
+    dashes.slice(0, index).reduce((sum, dash) => sum + dash, 0),
+  );
 
   return (
     <div className={cn("flex flex-wrap items-center gap-6", className)}>
@@ -350,9 +353,9 @@ export function DonutChart({
         aria-label="Share of sales by category"
       >
         {items.map((item, index) => {
-          const fraction = item.value / total;
-          const dash = fraction * circumference;
-          const circle = (
+          const dash = dashes[index];
+          const offset = offsets[index];
+          return (
             <circle
               key={item.label}
               cx={size / 2}
@@ -368,8 +371,6 @@ export function DonutChart({
               <title>{`${item.label}: ${formatValue(item.value)}`}</title>
             </circle>
           );
-          offset += dash;
-          return circle;
         })}
       </svg>
 

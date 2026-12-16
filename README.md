@@ -1,7 +1,7 @@
-# Pharmacia — modern web app
+# Pharmacia — Pharmacy Management System
 
-A Next.js + Supabase replacement for the PHP/MySQL application in the parent
-folder (`../`). Same domain, same data, rebuilt on a stack that runs on Vercel.
+A light pharmacy management app for the web, Windows and macOS. It runs as a
+Next.js web app and ships as a small desktop window around the hosted web app.
 
 - **Framework**: Next.js 16 (App Router), React 19, TypeScript
 - **UI**: Tailwind CSS v4 + shadcn/ui (Radix), deep-ink dark theme
@@ -9,30 +9,35 @@ folder (`../`). Same domain, same data, rebuilt on a stack that runs on Vercel.
   slot-machine headlines, self-drawing SVG charts — no animation runtime in the app
 - **Exports**: SheetJS (`xlsx`) and jsPDF + autotable, generated server-side
 - **Data & auth**: Supabase — Postgres, Supabase Auth, row level security
-- **Hosting**: Vercel (app) + Supabase (managed Postgres/Auth)
+- **Hosting**: Vercel (web app) + Supabase (managed Postgres/Auth)
+- **Desktop**: Electron shell in `desktop/` for Windows (.exe) and macOS (.dmg)
 
-## What replaced what
+## Project layout
 
-| Original PHP/MySQL | Now |
-| --- | --- |
-| `mainpage.php`, `mainpage1.php`, `admin`/`emplogin` tables | Supabase Auth + `profiles` table (`admin` / `pharmacist`) |
-| `adminmainpage.php`, `pharmmainpage.php` | `/dashboard` |
-| `inventory-view/add/update/delete.php` | `/inventory` |
-| `supplier-*.php` | `/suppliers` |
-| `customer-*.php`, `pharm-customer*.php` | `/customers` |
-| `employee-*.php` | `/employees` |
-| `purchase-*.php` | `/purchases` |
-| `pos1.php`, `pos2.php`, `pharm-pos1/2.php` | `/pos` (cart + invoice) |
-| `sales-view.php`, `salesitems-view.php` | `/sales`, `/sales/[id]` |
-| `salesreport.php` | `/reports/sales` |
-| `stockreport.php` | `/reports/stock` |
-| `expiryreport.php` | `/reports/expiry` |
-| MySQL triggers `QTYINSERT`/`QTYDELETE`/`QTYUPDATE`, `SALEINSERT`/`SALEDELETE` | Postgres triggers `purchase_stock_sync`, `sales_item_stock_sync` |
-| Procedures `STOCK`, `EXPIRY`; functions `P_AMT`, `S_AMT`, `TOTAL_AMT` | Views `v_low_stock`, `v_expiring`; totals computed in queries |
-| `config.php` (hard-coded MySQL credentials) | `.env.local` / Vercel environment variables |
+```
+src/                  # Web app: pages, components, server actions
+public/               # Static files
+supabase/             # Database migrations, seed data and setup.sql
+tests/                # Route tests (npm test)
+desktop/              # Windows / macOS app shell (Electron)
+.github/workflows/    # CI job that builds the desktop installers
+```
 
-The original `pharmacy.sql` schema is preserved in `supabase/migrations/0001_schema.sql`
-and the original rows in `supabase/seed.sql`.
+## Desktop app (Windows and macOS)
+
+The desktop app is a small Electron window that opens the hosted web app. It
+needs no local database and no PHP.
+
+1. Set the hosted URL in `desktop/config.json` (`"url": "https://your-app.vercel.app"`).
+2. Run `cd desktop && npm install`.
+3. Build an installer:
+   - macOS: `npm run dist:mac` (creates `.dmg` and `.zip` in `desktop/dist/`)
+   - Windows: `npm run dist:win` (creates `.exe` installer and portable app)
+
+Windows installers build best on Windows. To build both from GitHub, use the
+**Build desktop apps** workflow (manual run or a `v*` tag). It uploads the
+artifacts for both systems. For local development, start the web app
+(`npm run dev`) and run `cd desktop && npm start`.
 
 ## 1. Create the database
 
@@ -287,16 +292,14 @@ for a smoke test, never for customers.
 **From this folder (no Git required):**
 
 ```bash
-cd web
 npx vercel                 # first run creates the project
 npx vercel env add NEXT_PUBLIC_SUPABASE_URL
 npx vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY
 npx vercel --prod
 ```
 
-**From GitHub:** push the repository, then in Vercel *Add New → Project* set
-**Root Directory** to `web` (this app lives in a subfolder of a larger repo) and
-add the same two environment variables under *Settings → Environment Variables*.
+**From GitHub:** push the repository, then in Vercel *Add New → Project* and add
+the same two environment variables under *Settings → Environment Variables*.
 After the first deploy, add your Vercel domain to **Supabase → Authentication →
 URL Configuration → Site URL / Redirect URLs**.
 

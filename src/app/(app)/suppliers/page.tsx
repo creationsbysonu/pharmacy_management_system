@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Pencil, Plus } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -17,7 +16,6 @@ import { Reveal } from "@/components/marketing-motion";
 import { deleteSupplier } from "@/lib/actions/suppliers";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import type { Supplier } from "@/lib/types";
 
 export default async function SuppliersPage({
   searchParams,
