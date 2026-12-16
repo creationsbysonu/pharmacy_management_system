@@ -36,7 +36,7 @@ export function AppTopbar({
       <ThemeToggle />
 
       <Button asChild variant="ghost" size="sm" className="hidden gap-1.5 text-primary sm:inline-flex">
-        <Link href="/upgrade">
+        <Link href="/upgrade" prefetch={false}>
           <Crown className="size-3.5" /> Premium
         </Link>
       </Button>
@@ -50,6 +50,7 @@ export function AppTopbar({
 
       <Link
         href="/settings"
+        prefetch={false}
         className="flex items-center gap-2 rounded-full pl-1 transition-colors hover:text-primary"
         title="Account settings"
       >
@@ -60,7 +61,7 @@ export function AppTopbar({
       </Link>
 
       <Button asChild variant="ghost" size="icon-sm" className="sm:hidden" aria-label="Settings">
-        <Link href="/settings">
+        <Link href="/settings" prefetch={false}>
           <Settings />
         </Link>
       </Button>

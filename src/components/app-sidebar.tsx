@@ -77,7 +77,7 @@ export function AppSidebar({
                           : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
                       }
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} prefetch={false}>
                         <item.icon />
                         <span>{item.label}</span>
                       </Link>
@@ -93,6 +93,7 @@ export function AppSidebar({
       <SidebarFooter className="gap-2">
         <Link
           href="/upgrade"
+          prefetch={false}
           className="group flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/8 px-2.5 py-2 text-xs text-primary transition-colors hover:bg-primary/15 group-data-[collapsible=icon]:hidden"
         >
           <Crown className="size-3.5 shrink-0" />

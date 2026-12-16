@@ -137,25 +137,31 @@ export default async function DashboardPage({
   let range = requested;
   let autoExtended = false;
 
-  // One cheap probe decides whether the window has anything to show, so a
-  // dormant workspace never pays for a full load twice.
-  if (!requested.allTime) {
+  // Load the requested window and the latest-sale probe together. Active
+  // pharmacies need one round trip, not two; only a quiet window loads again.
+  let data;
+  if (requested.allTime) {
+    data = await loadDashboard(requested);
+  } else {
     const supabase = await createClient();
-    const { data: latest } = await supabase
-      .from("sales")
-      .select("sold_at")
-      .order("sold_at", { ascending: false })
-      .limit(1)
-      .maybeSingle<{ sold_at: string }>();
-
+    const [requestedData, { data: latest }] = await Promise.all([
+      loadDashboard(requested),
+      supabase
+        .from("sales")
+        .select("sold_at")
+        .order("sold_at", { ascending: false })
+        .limit(1)
+        .maybeSingle<{ sold_at: string }>(),
+    ]);
     const latestAt = latest?.sold_at ? Date.parse(latest.sold_at) : 0;
     if (!latestAt || latestAt < requested.start.getTime()) {
       range = parseRange("all");
       autoExtended = true;
+      data = await loadDashboard(range);
+    } else {
+      data = requestedData;
     }
   }
-
-  const data = await loadDashboard(range);
 
   const compare = !range.allTime && !autoExtended;
   const revenueDelta = compare ? deltaOf(data.revenue, data.previousRevenue) : undefined;
