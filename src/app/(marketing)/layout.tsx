@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, KeyRound, LogIn, Pill, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollProgress } from "@/components/scroll-progress";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
@@ -21,7 +20,6 @@ export default function MarketingLayout({
 }) {
   return (
     <div className="flex min-h-svh flex-col">
-      <SmoothScroll />
       <ScrollProgress className="fixed inset-x-0 top-0 z-50 h-[2px]" />
 
       <header className="sticky top-0 z-40 border-b border-border bg-background/70 backdrop-blur-2xl">

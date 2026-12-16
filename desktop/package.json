@@ -43,6 +43,10 @@
     },
     "portable": {
       "artifactName": "Pharmacia-windows-portable.${ext}"
-    }
+    },
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ]
   }
 }
